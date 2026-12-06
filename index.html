@@ -2715,7 +2715,7 @@ html.no-smooth, html.no-smooth body { scroll-behavior: auto !important; }
   .bk-motion .bk-card .bk-cap { opacity: calc(var(--rv, 1) * 2.2 - 1.2); transform: translate3d(0, calc((1 - var(--rv, 1)) * 36px), 0); transition: opacity .45s ease, transform .6s var(--e); }
   @media (hover: hover) and (pointer: fine) { .bk-motion .bk-card:hover { --hs: 1.03; } }
   .bk-motion .cs-ph { overflow: hidden; clip-path: inset(calc((1 - var(--rv, 1)) * 9%) calc((1 - var(--rv, 1)) * 7%)); transition: clip-path .55s var(--e); }
-  .bk-motion .cs-ph img { transform: translate3d(0, var(--py, 0%), 0) scale(calc(1.08 + (1 - var(--rv, 1)) * .16)); transition: transform .65s var(--e); }
+  .bk-motion .cs-ph img { transform: translate3d(0, calc(var(--py, 0%) * (1 - var(--rv, 1))), 0) scale(calc(1 + (1 - var(--rv, 1)) * .16)); transition: transform .65s var(--e); }
 
   /* gentle fade-in on scroll */
   .bk-js [data-fade] { opacity: 0; transition: opacity .9s ease; }

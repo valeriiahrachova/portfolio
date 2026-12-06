@@ -81,7 +81,7 @@
   .bk-motion .bk-card .bk-cap { opacity: calc(var(--rv, 1) * 2.2 - 1.2); transform: translate3d(0, calc((1 - var(--rv, 1)) * 36px), 0); transition: opacity .45s ease, transform .6s var(--e); }
   @media (hover: hover) and (pointer: fine) { .bk-motion .bk-card:hover { --hs: 1.03; } }
   .bk-motion .cs-ph { overflow: hidden; clip-path: inset(calc((1 - var(--rv, 1)) * 9%) calc((1 - var(--rv, 1)) * 7%)); transition: clip-path .55s var(--e); }
-  .bk-motion .cs-ph img { transform: translate3d(0, var(--py, 0%), 0) scale(calc(1.08 + (1 - var(--rv, 1)) * .16)); transition: transform .65s var(--e); }
+  .bk-motion .cs-ph img { transform: translate3d(0, calc(var(--py, 0%) * (1 - var(--rv, 1))), 0) scale(calc(1 + (1 - var(--rv, 1)) * .16)); transition: transform .65s var(--e); }
 
   /* gentle fade-in on scroll */
   .bk-js [data-fade] { opacity: 0; transition: opacity .9s ease; }
@@ -230,7 +230,6 @@
     </div>
   </header>
 
-  <section class="cs-hero"><div class="cs-ph" data-rv><img src="roshen-coffee-1.webp" width="1760" height="990" alt="Special Coffee ROSHEN — заставка для екранів у магазинах · ROSHEN Special Coffee in-store screen" loading="eager" decoding="async"></div></section>
   <section class="cs-desc">
     <div class="cs-infos">
       <h1 class="cs-title" data-fade>ROSHEN</h1>
@@ -242,6 +241,7 @@
     </div>
   </section>
   <section class="cs-modules" aria-label="Роботи · Works">
+    <div class="cs-mod"><div class="cs-ph" data-rv><img src="roshen-coffee-1.webp" width="1760" height="990" alt="Special Coffee ROSHEN — бленд відбірних сортів кави · Special Coffee ROSHEN, a blend of selected coffees" loading="lazy" decoding="async"></div></div>
     <div class="cs-mod"><div class="cs-ph" data-rv><img src="roshen-choco.webp" width="1760" height="990" alt="Зігріваючий шоколад ROSHEN: з прянощами, з арахісовою пастою, з табаско · ROSHEN warming hot chocolate" loading="lazy" decoding="async"></div></div>
     <div class="cs-mod"><div class="cs-ph" data-rv><img src="roshen-gl.webp" width="1760" height="990" alt="Зігріваючий кавовий глінтвейн ROSHEN · ROSHEN warming coffee mulled wine" loading="lazy" decoding="async"></div></div>
     <div class="cs-mod cs-video" data-fade>
