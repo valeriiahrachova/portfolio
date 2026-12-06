@@ -211,8 +211,8 @@
   @media (min-width: 1024px) { .cs-tiles { grid-template-columns: repeat(var(--c, 6), minmax(0, 1fr)); } }
   .cs-tiles img { width: 100%; max-width: 220px; height: auto; aspect-ratio: 1; object-fit: contain; }
   .cs-die img { padding: 4%; filter: drop-shadow(0 8px 14px rgba(0,0,0,.12)); }
-  .cs-vids { flex-wrap: wrap; align-items: flex-start; gap: clamp(14px, 2vw, 28px); }
-  .cs-vids .cs-vwrap { width: clamp(230px, 24vw, 360px); }
+  .cs-vids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: center; align-items: start; gap: clamp(12px, 2vw, 28px); }
+  @media (min-width: 768px) { .cs-vids { grid-template-columns: repeat(var(--n, 3), minmax(0, 340px)); } }
   .bk-case .bk-cta { margin-top: clamp(70px, 2rem + 7vw, 170px); }
 </style>
 </head>
