@@ -37,6 +37,7 @@
   .bk-open .bk-logo, .bk-open .bk-lang button { color: #fff; }
   .bk-menu { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; height: 100dvh; background: #000; transform: translate3d(100%, 0, 0); visibility: hidden; transition: transform .35s ease-in-out, visibility 0s linear .35s; }
   .bk-open .bk-menu { transform: none; visibility: visible; transition: transform .35s ease-in-out, visibility 0s; }
+  .bk-preload .bk-menu, .bk-preload .bk-menu * { transition: none !important; }
   .bk-nav { display: flex; flex-direction: column; align-items: center; gap: clamp(30px, 1.6rem + 1.55vw, 60px); padding-bottom: 32px; }
   .bk-nav a, .bk-nav button { padding: 0; border: 0; background: none; color: #fff; font-size: clamp(30px, 1.26rem + 2.07vw, 60px); font-weight: 300; letter-spacing: -.03em; line-height: 1.1; text-decoration: none; cursor: pointer; transition: color .3s ease, transform .3s ease; }
   .bk-nav a:hover, .bk-nav button:hover, .bk-nav a:focus-visible, .bk-nav button:focus-visible { color: #fee600; transform: scale(1.02); outline: none; }
@@ -74,9 +75,6 @@
   .bk-stk-2 { gap: 2%; background: #f4f4f2; }
   .bk-stk-2 img { width: 21%; filter: drop-shadow(0 8px 12px rgba(0,0,0,.12)); }
 
-  /* gentle fade-in on scroll */
-  .bk-js [data-fade] { opacity: 0; transition: opacity .9s ease; }
-  .bk-js [data-fade].is-in { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .bk-js [data-fade] { opacity: 1; transition: none; } html { scroll-behavior: auto; } }
 
   /* about */
@@ -196,7 +194,7 @@
 </head>
 <body>
 <main id="app" data-lang="uk" class="bk-app bk-case">
-<script>document.documentElement.classList.add('bk-js');</script>
+<script>document.documentElement.classList.add('bk-js', 'bk-preload');</script>
   <header id="bk-header" class="bk-header">
     <a class="bk-logo" href="index.html" aria-label="Valeriia Hrachova">valeriia hrachova</a>
     <div class="bk-tools">
@@ -334,6 +332,8 @@
       if (sc && h) sc.scrollTop = h.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 16;
     }, 450);
   }, 250);
+
+  requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove('bk-preload'); }); });
 
   var em = document.querySelector('[data-copy-email]'), st = document.getElementById('bk-copy-status'), t;
   if (em) em.addEventListener('click', function (e) {
