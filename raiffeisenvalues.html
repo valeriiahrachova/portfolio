@@ -153,6 +153,11 @@
   .cs-hero { margin-bottom: clamp(47px, 1.53rem + 6.02vw, 140px); }
   .cs-hero img { width: 100%; height: clamp(245px, 4.92rem + 44.34vw, 930px); object-fit: cover; }
   .cs-desc { padding: 0 var(--bk-side); margin-bottom: clamp(30px, .085rem + 7.64vw, 148px); }
+  .cs-back { display: inline-flex; align-items: center; gap: 12px; margin-bottom: clamp(18px, .8rem + 1.2vw, 34px); color: #707070; font-size: clamp(14px, .78rem + .2vw, 17px); font-weight: 400; line-height: 1; text-decoration: none; transition: color .2s; }
+  .cs-bk-arr { flex: none; width: 28px; height: 16px; transition: transform .25s; }
+  @media (hover: hover) { .cs-back:hover { color: #000; } .cs-back:hover .cs-bk-arr { transform: translateX(-4px); } }
+  .cs-back-row { padding: 0 var(--bk-side); margin-bottom: clamp(14px, .6rem + 1vw, 28px); }
+  .cs-back-row .cs-back { margin-bottom: 0; }
   .cs-infos { margin-bottom: clamp(36px, 2.52rem + 2.59vw, 90px); }
   .cs-title { margin-bottom: clamp(10px, .46rem + .71vw, 21px); font-size: clamp(24px, .67rem + 1.94vw, 48px); font-weight: 300; line-height: 1.1; letter-spacing: -.03em; }
   @media (min-width: 768px) { .cs-title { font-weight: 400; } }
@@ -250,6 +255,7 @@
 
   <section class="cs-desc">
     <div class="cs-infos">
+      <a class="cs-back" href="index.html#bk-work" data-back><svg class="cs-bk-arr" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 8H1.5M8 1.5 1.5 8 8 14.5"/></svg><span class="en">All work</span><span class="uk">Усі роботи</span></a>
       <h1 class="cs-title"><span class="en">Raiffeisen Bank values identity</span><span class="uk">Айдентика цінностей Raiffeisen Bank</span></h1>
       <p class="cs-details">Raiffeisen Bank<br><span class="en">Graphic symbols of the four values. Posters. Kudos for the website</span><span class="uk">Графічні символи чотирьох цінностей. Постери. Кудоси для сайту</span><br><span class="en">Tools: Illustrator</span><span class="uk">Інструменти: Illustrator</span></p>
     </div>
@@ -263,6 +269,7 @@
     <div class="cs-proj"><h2 class="cs-ptitle"><span class="en">Kudos</span><span class="uk">Кудоси</span></h2><p class="cs-details"><span class="en">Thank-you badges for the website, built on the value symbols.</span><span class="uk">Значки-подяки для сайту на основі символів цінностей.</span></p></div>
     <div class="cs-mod cs-tiles cs-names" style="--c:6;--mc:3;--bg:#f2f2f0"><figure><img src="kudos-1.webp" width="512" height="512" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Customer at heart</span><span class="uk">З клієнтом у серці</span></figcaption></figure><figure><img src="kudos-2.webp" width="512" height="512" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Wow, service!</span><span class="uk">Вау, сервіс!</span></figcaption></figure><figure><img src="kudos-3.webp" width="512" height="512" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Customer crush</span><span class="uk">Клієнтський краш</span></figcaption></figure><figure><img src="kudos-4.webp" width="512" height="512" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Courage to act</span><span class="uk">Сміливість діяти</span></figcaption></figure><figure><img src="kudos-5.webp" width="512" height="512" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Eyes fear, but you&rsquo;ve already done it</span><span class="uk">Очі бояться, а&nbsp;ти вже зробив</span></figcaption></figure><figure><img src="kudos-6.webp" width="512" height="512" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Who if not you?</span><span class="uk">Хто як не ти?</span></figcaption></figure><figure><img src="kudos-7.webp" width="512" height="512" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Trust</span><span class="uk">Довіра</span></figcaption></figure><figure><img src="kudos-8.webp" width="512" height="512" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Your feedback gives wings</span><span class="uk">Твій фідбек надає крила</span></figcaption></figure><figure><img src="kudos-9.webp" width="512" height="512" alt="" loading="lazy" decoding="async"><figcaption><span class="en">A shoulder to lean on</span><span class="uk">Плече підтримки</span></figcaption></figure><figure><img src="kudos-10.webp" width="512" height="512" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Focus on the goal</span><span class="uk">Фокус на ціль</span></figcaption></figure><figure><img src="kudos-11.webp" width="512" height="512" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Mission completed</span><span class="uk">Mission completed</span></figcaption></figure><figure><img src="kudos-12.webp" width="512" height="512" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Not magic, but performance</span><span class="uk">Не магія, а&nbsp;performance</span></figcaption></figure></div>
   </section>
+  <div class="cs-back-row"><a class="cs-back" href="index.html#bk-work" data-back><svg class="cs-bk-arr" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 8H1.5M8 1.5 1.5 8 8 14.5"/></svg><span class="en">All work</span><span class="uk">Усі роботи</span></a></div>
   <nav class="cs-actions" aria-label="Інші роботи · More work">
     <a class="cs-nav cs-prev" href="roshen.html" data-pre="roshen-coffee-1-1200.webp|roshen-choco-1200.webp" data-pre-d="roshen-coffee-1.webp|roshen-choco.webp"><svg class="cs-arr" viewBox="0 0 164 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M163 11H2M12 1 2 11l10 10"/></svg><span class="cs-label">ROSHEN</span>
       <span class="cs-media"><img src="roshen-coffee-1.webp" srcset="roshen-coffee-1-1200.webp 1200w, roshen-coffee-1.webp 1760w" sizes="50vw" width="1760" height="990" alt="" loading="lazy" decoding="async"></span></a>
@@ -415,5 +422,15 @@
 })();
 </script>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a.bk-card, a.cs-nav"},"eagerness":"moderate"}]}</script>
+<script>
+/* "All work": go back in history when we came from the homepage (keeps the scroll position), otherwise open the homepage */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-back]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  try {
+    var r = document.referrer ? new URL(document.referrer) : null;
+    if (window.top === window && r && r.origin === location.origin && /\/(index(\.html)?)?$/.test(r.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (_) {}
+});
+</script>
 </body>
 </html>

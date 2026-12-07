@@ -153,6 +153,11 @@
   .cs-hero { margin-bottom: clamp(47px, 1.53rem + 6.02vw, 140px); }
   .cs-hero img { width: 100%; height: clamp(245px, 4.92rem + 44.34vw, 930px); object-fit: cover; }
   .cs-desc { padding: 0 var(--bk-side); margin-bottom: clamp(30px, .085rem + 7.64vw, 148px); }
+  .cs-back { display: inline-flex; align-items: center; gap: 12px; margin-bottom: clamp(18px, .8rem + 1.2vw, 34px); color: #707070; font-size: clamp(14px, .78rem + .2vw, 17px); font-weight: 400; line-height: 1; text-decoration: none; transition: color .2s; }
+  .cs-bk-arr { flex: none; width: 28px; height: 16px; transition: transform .25s; }
+  @media (hover: hover) { .cs-back:hover { color: #000; } .cs-back:hover .cs-bk-arr { transform: translateX(-4px); } }
+  .cs-back-row { padding: 0 var(--bk-side); margin-bottom: clamp(14px, .6rem + 1vw, 28px); }
+  .cs-back-row .cs-back { margin-bottom: 0; }
   .cs-infos { margin-bottom: clamp(36px, 2.52rem + 2.59vw, 90px); }
   .cs-title { margin-bottom: clamp(10px, .46rem + .71vw, 21px); font-size: clamp(24px, .67rem + 1.94vw, 48px); font-weight: 300; line-height: 1.1; letter-spacing: -.03em; }
   @media (min-width: 768px) { .cs-title { font-weight: 400; } }
@@ -250,6 +255,7 @@
 
   <section class="cs-desc">
     <div class="cs-infos">
+      <a class="cs-back" href="index.html#bk-work" data-back><svg class="cs-bk-arr" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 8H1.5M8 1.5 1.5 8 8 14.5"/></svg><span class="en">All work</span><span class="uk">Усі роботи</span></a>
       <h1 class="cs-title"><span class="en">Social media posts &middot; Raiffeisen Bank</span><span class="uk">Пости для соцмереж &middot; Raiffeisen Bank</span></h1>
       <p class="cs-details">Raiffeisen Bank<br><span class="en">Carousels, posts for the website and social media, animated posts</span><span class="uk">Каруселі, пости для сайту й соцмереж, анімовані пости</span><br><span class="en">Tools: Photoshop, Illustrator, Figma, After Effects</span><span class="uk">Інструменти: Photoshop, Illustrator, Figma, After Effects</span></p>
     </div>
@@ -267,6 +273,7 @@
     <div class="cs-proj"><h2 class="cs-ptitle"><span class="en">Animated posts for business</span><span class="uk">Анімовані пости для бізнесу</span></h2><p class="cs-details"><span class="en">&ldquo;Acquiring from Raif&rdquo; and &ldquo;New Year discounts on business loans&rdquo;.</span><span class="uk">&laquo;Еквайринг від Райфу&raquo; та &laquo;Новорічні знижки на кредити для бізнесу&raquo;.</span><br><span class="en">Tools: Illustrator, After Effects</span><span class="uk">Інструменти: Illustrator, After Effects</span></p></div>
     <div class="cs-mod cs-video cs-vids" data-seq style="--n:2"><div class="cs-vwrap" style="aspect-ratio:4 / 5"><video src="rb-anim-1.mp4" poster="rb-anim-1-poster.jpg" width="720" height="900" muted playsinline preload="none" data-auto aria-label="Анімація «Еквайринг від Райфу» · “Acquiring from Raif” animation"></video><button type="button" class="cs-snd" aria-pressed="false" aria-label="Звук · Sound"><svg class="off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5zM22 9l-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button></div><div class="cs-vwrap" style="aspect-ratio:4 / 5"><video src="rb-anim-2.mp4" poster="rb-anim-2-poster.jpg" width="720" height="900" muted playsinline preload="none" data-auto aria-label="Анімація «Новорічні знижки на кредити для бізнесу» · “New Year business loan discounts” animation"></video><button type="button" class="cs-snd" aria-pressed="false" aria-label="Звук · Sound"><svg class="off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5zM22 9l-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button></div></div>
   </section>
+  <div class="cs-back-row"><a class="cs-back" href="index.html#bk-work" data-back><svg class="cs-bk-arr" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 8H1.5M8 1.5 1.5 8 8 14.5"/></svg><span class="en">All work</span><span class="uk">Усі роботи</span></a></div>
   <nav class="cs-actions" aria-label="Інші роботи · More work">
     <a class="cs-nav cs-prev" href="ai-london.html" data-pre="ai-london-2-1200.webp|ai-london-3-1200.webp" data-pre-d="ai-london-2.webp|ai-london-3.webp"><svg class="cs-arr" viewBox="0 0 164 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M163 11H2M12 1 2 11l10 10"/></svg><span class="cs-label"><span class="en">DTEK side event in London</span><span class="uk">Side event ДТЕК у Лондоні</span></span>
       <span class="cs-media"><img src="ai-london-2.webp" srcset="ai-london-2-1200.webp 1200w, ai-london-2.webp 1920w" sizes="50vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></span></a>
@@ -419,5 +426,15 @@
 })();
 </script>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a.bk-card, a.cs-nav"},"eagerness":"moderate"}]}</script>
+<script>
+/* "All work": go back in history when we came from the homepage (keeps the scroll position), otherwise open the homepage */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-back]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  try {
+    var r = document.referrer ? new URL(document.referrer) : null;
+    if (window.top === window && r && r.origin === location.origin && /\/(index(\.html)?)?$/.test(r.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (_) {}
+});
+</script>
 </body>
 </html>

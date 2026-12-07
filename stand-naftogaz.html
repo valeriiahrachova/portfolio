@@ -153,6 +153,11 @@
   .cs-hero { margin-bottom: clamp(47px, 1.53rem + 6.02vw, 140px); }
   .cs-hero img { width: 100%; height: clamp(245px, 4.92rem + 44.34vw, 930px); object-fit: cover; }
   .cs-desc { padding: 0 var(--bk-side); margin-bottom: clamp(30px, .085rem + 7.64vw, 148px); }
+  .cs-back { display: inline-flex; align-items: center; gap: 12px; margin-bottom: clamp(18px, .8rem + 1.2vw, 34px); color: #707070; font-size: clamp(14px, .78rem + .2vw, 17px); font-weight: 400; line-height: 1; text-decoration: none; transition: color .2s; }
+  .cs-bk-arr { flex: none; width: 28px; height: 16px; transition: transform .25s; }
+  @media (hover: hover) { .cs-back:hover { color: #000; } .cs-back:hover .cs-bk-arr { transform: translateX(-4px); } }
+  .cs-back-row { padding: 0 var(--bk-side); margin-bottom: clamp(14px, .6rem + 1vw, 28px); }
+  .cs-back-row .cs-back { margin-bottom: 0; }
   .cs-infos { margin-bottom: clamp(36px, 2.52rem + 2.59vw, 90px); }
   .cs-title { margin-bottom: clamp(10px, .46rem + .71vw, 21px); font-size: clamp(24px, .67rem + 1.94vw, 48px); font-weight: 300; line-height: 1.1; letter-spacing: -.03em; }
   @media (min-width: 768px) { .cs-title { font-weight: 400; } }
@@ -250,6 +255,7 @@
 
   <section class="cs-desc">
     <div class="cs-infos">
+      <a class="cs-back" href="index.html#bk-work" data-back><svg class="cs-bk-arr" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 8H1.5M8 1.5 1.5 8 8 14.5"/></svg><span class="en">All work</span><span class="uk">Усі роботи</span></a>
       <h1 class="cs-title"><span class="en">Naftogaz &ldquo;100 years of gas production in Ukraine&rdquo;</span><span class="uk">Нафтогаз &laquo;100 років газовидобутку в Україні&raquo;</span></h1>
       <p class="cs-details"><span class="en">Naftogaz Group</span><span class="uk">Група Нафтогаз</span><br><span class="en">Wall infographic</span><span class="uk">Інфографіка на стіну</span><br><span class="en">Tools: Illustrator</span><span class="uk">Інструменти: Illustrator</span></p>
     </div>
@@ -261,6 +267,7 @@
   <section class="cs-modules" aria-label="Роботи · Works">
     <div class="cs-mod"><img src="stand-ng-mid.webp" srcset="stand-ng-mid-1200.webp 1200w, stand-ng-mid.webp 4096w" sizes="100vw" width="4096" height="2446" alt="Нафтогаз — інфографіка «100 років газовидобутку в Україні: від Дашави до нових перспектив» · Naftogaz infographic" loading="eager" fetchpriority="high" decoding="async"></div>
   </section>
+  <div class="cs-back-row"><a class="cs-back" href="index.html#bk-work" data-back><svg class="cs-bk-arr" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 8H1.5M8 1.5 1.5 8 8 14.5"/></svg><span class="en">All work</span><span class="uk">Усі роботи</span></a></div>
   <nav class="cs-actions" aria-label="Інші роботи · More work">
     <a class="cs-nav cs-prev" href="raiffeisenvalues.html" data-pre="rb-values-1.webp|rb-values-2.webp" data-pre-d="rb-values-1.webp|rb-values-2.webp"><svg class="cs-arr" viewBox="0 0 164 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M163 11H2M12 1 2 11l10 10"/></svg><span class="cs-label"><span class="en">Raiffeisen Bank values identity</span><span class="uk">Айдентика цінностей Raiffeisen Bank</span></span>
       <span class="cs-media"><img src="cover-values.webp" srcset="cover-values-1200.webp 1200w, cover-values.webp 1760w" sizes="50vw" width="1760" height="1012" alt="" loading="lazy" decoding="async"></span></a>
@@ -413,5 +420,15 @@
 })();
 </script>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a.bk-card, a.cs-nav"},"eagerness":"moderate"}]}</script>
+<script>
+/* "All work": go back in history when we came from the homepage (keeps the scroll position), otherwise open the homepage */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-back]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  try {
+    var r = document.referrer ? new URL(document.referrer) : null;
+    if (window.top === window && r && r.origin === location.origin && /\/(index(\.html)?)?$/.test(r.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (_) {}
+});
+</script>
 </body>
 </html>
