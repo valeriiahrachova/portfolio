@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><style id="font-css">@font-face{font-family:"Manrope";src:url(manrope.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}@font-face{font-family:"Manrope Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:99.8%;ascent-override:106.8%;descent-override:30%;line-gap-override:0%}@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><style id="mr-font">@font-face{font-family:"Manrope";src:url(manrope.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}@font-face{font-family:"Manrope Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:99.8%;ascent-override:106.8%;descent-override:30%;line-gap-override:0%}@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Випускний Агентів Змін — Valeriia Hrachova</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -70,7 +70,7 @@
   .bk-title { display: block; font-size: clamp(18px, .48rem + 1.17vw, 30px); font-weight: 400; line-height: 1.2; letter-spacing: -.025em; }
   .bk-text { display: block; margin-top: clamp(2px, .26vw, 6px); font-size: clamp(13px, .72rem + .3vw, 18px); font-weight: 300; line-height: 1.3; opacity: .88; }
   .bk-stk { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 3%; padding: 0 7% 9%; background: #fee600; transition: transform .4s ease-in-out, opacity .3s ease; }
-  .bk-stk img { display: block; width: 27%; height: auto; aspect-ratio: 1; object-fit: contain; }
+  .bk-stk img, .bk-stk video { display: block; width: 27%; height: auto; aspect-ratio: 1; object-fit: contain; }
   .bk-stk-2 { gap: 2%; background: #fee600; }
   .bk-stk-2 img { width: 21%; filter: drop-shadow(0 8px 12px rgba(0,0,0,.12)); }
 
@@ -215,6 +215,7 @@
   .cs-tiles { display: grid; grid-template-columns: repeat(var(--mc, 3), minmax(0, 1fr)); justify-items: center; align-items: center; gap: clamp(12px, 2.2vw, 40px); padding: clamp(28px, 5vw, 96px) clamp(15px, 6vw, 120px); background: var(--bg, #f2f2f0); }
   @media (min-width: 1024px) { .cs-tiles { grid-template-columns: repeat(var(--c, 6), minmax(0, 1fr)); } }
   .cs-tiles img { width: 100%; max-width: 220px; height: auto; aspect-ratio: 1; object-fit: contain; }
+  .cs-tiles video { display: block; width: 100%; max-width: 220px; height: auto; aspect-ratio: 1; object-fit: contain; }
   .cs-wide { display: block; padding: 0; background: none; }
   .cs-wide .cs-vwrap { border-radius: 0; background: #fee600; }
   .cs-names figure { margin: 0; width: 100%; max-width: 220px; }
@@ -266,9 +267,9 @@
     </div>
   </section>
   <section class="cs-modules" aria-label="Роботи · Works">
-    <div class="cs-mod"><img src="rb-agents-kv.webp" srcset="rb-agents-kv-1200.webp 1200w, rb-agents-kv.webp 2576w" sizes="100vw" width="2576" height="1449" alt="Ключовий візуал «Випускний 2026. Агенти Змін 6.0» · Key visual “Graduation 2026. Agents of Change 6.0”" loading="eager" fetchpriority="high" decoding="async"></div>
+    <div class="cs-mod"><img src="rb-agents-kv.webp" srcset="rb-agents-kv-1200.webp 1200w, rb-agents-kv-1920.webp 1920w, rb-agents-kv.webp 2576w" sizes="100vw" width="2576" height="1449" alt="Ключовий візуал «Випускний 2026. Агенти Змін 6.0» · Key visual “Graduation 2026. Agents of Change 6.0”" loading="eager" fetchpriority="high" decoding="async"></div>
     <div class="cs-proj"><h2 class="cs-ptitle"><span class="en">Symbol</span><span class="uk">Символ</span></h2><p class="cs-details"><span class="en">Modern Ukrainian embroidery, banking and the sunflower-sun in one sign, plus its pixel cross-stitch version.</span><span class="uk">Сучасна українська вишивка, банківська сфера та сонях-сонце в одному знаку &mdash; і його піксельна вишита версія.</span></p></div>
-    <div class="cs-mod"><img src="rb-agents-concept.webp" srcset="rb-agents-concept-1200.webp 1200w, rb-agents-concept.webp 2576w" sizes="100vw" width="2576" height="1449" alt="Як побудований символ: елементи банківської сфери та піксельна вишита версія · How the symbol is built" loading="lazy" decoding="async"></div>
+    <div class="cs-mod"><img src="rb-agents-concept.webp" srcset="rb-agents-concept-1200.webp 1200w, rb-agents-concept-1920.webp 1920w, rb-agents-concept.webp 2576w" sizes="100vw" width="2576" height="1449" alt="Як побудований символ: елементи банківської сфери та піксельна вишита версія · How the symbol is built" loading="lazy" decoding="async"></div>
     <div class="cs-proj"><h2 class="cs-ptitle"><span class="en">Name ornaments</span><span class="uk">Орнамент-ім&rsquo;я</span></h2><p class="cs-details"><span class="en">Every graduate got an ornament of their own, drawn by hand for their name.</span><span class="uk">Кожен випускник отримав свій орнамент, вручну створений під його ім&rsquo;я.</span></p></div>
     <div class="cs-mod cs-tiles cs-names" style="--c:6;--mc:3;--bg:#f2f2f0"><figure><img src="rb-agents-name-1.webp" width="262" height="262" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Anastasiia</span><span class="uk">Анастасія</span></figcaption></figure><figure><img src="rb-agents-name-2.webp" width="262" height="262" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Hanna</span><span class="uk">Ганна</span></figcaption></figure><figure><img src="rb-agents-name-3.webp" width="262" height="262" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Viktor</span><span class="uk">Віктор</span></figcaption></figure><figure><img src="rb-agents-name-4.webp" width="262" height="262" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Valentyna</span><span class="uk">Валентина</span></figcaption></figure><figure><img src="rb-agents-name-5.webp" width="262" height="262" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Volodymyr</span><span class="uk">Володимир</span></figcaption></figure><figure><img src="rb-agents-name-6.webp" width="262" height="262" alt="" loading="lazy" decoding="async"><figcaption><span class="en">Yulian</span><span class="uk">Юліан</span></figcaption></figure></div>
     <div class="cs-proj"><h2 class="cs-ptitle"><span class="en">Photo zone and the event</span><span class="uk">Фотозона та подія</span></h2><p class="cs-details"><span class="en">The graduates and the photo zone with the branded cubes of the bank&rsquo;s values.</span><span class="uk">Випускники та фотозона з брендованими кубами цінностей банку.</span></p></div>
@@ -277,7 +278,7 @@
   <div class="cs-back-row"><a class="cs-back" href="index.html#bk-work" data-back><svg class="cs-bk-arr" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 8H1.5M8 1.5 1.5 8 8 14.5"/></svg><span class="en">All work</span><span class="uk">Усі роботи</span></a></div>
   <nav class="cs-actions" aria-label="Інші роботи · More work">
     <a class="cs-nav cs-prev" href="stand-naftogaz.html" data-pre="stand-ng-mid-1200.webp|cover-values-1200.webp" data-pre-d="stand-ng-mid.webp|cover-values.webp"><svg class="cs-arr" viewBox="0 0 164 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M163 11H2M12 1 2 11l10 10"/></svg><span class="cs-label"><span class="en">Naftogaz infographic</span><span class="uk">Інфографіка Нафтогазу</span></span>
-      <span class="cs-media"><img src="stand-ng-mid.webp" srcset="stand-ng-mid-1200.webp 1200w, stand-ng-mid.webp 4096w" sizes="50vw" width="4096" height="2446" alt="" loading="lazy" decoding="async"></span></a>
+      <span class="cs-media"><img src="stand-ng-mid.webp" srcset="stand-ng-mid-1200.webp 1200w, stand-ng-mid-1920.webp 1920w, stand-ng-mid.webp 4096w" sizes="50vw" width="4096" height="2446" alt="" loading="lazy" decoding="async"></span></a>
     <a class="cs-nav cs-next" href="print-forbes.html" data-pre="print-forbes-1200.webp|print-forbes-photo.webp" data-pre-d="print-forbes.webp|print-forbes-photo.webp"><svg class="cs-arr" viewBox="0 0 164 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 11h161M152 1l10 10-10 10"/></svg><span class="cs-label"><span class="en">Forbes page &middot; Freken BOK</span><span class="uk">Шпальта для Forbes &middot; Фрекен БОК</span></span>
       <span class="cs-media"><img src="cover-forbes.webp" srcset="cover-forbes-1200.webp 1200w, cover-forbes.webp 1760w" sizes="50vw" width="1760" height="1012" alt="" loading="lazy" decoding="async"></span></a>
   </nav>
@@ -366,12 +367,24 @@
   var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
   function later(f) { if ('requestIdleCallback' in window) requestIdleCallback(f, { timeout: 2500 }); else setTimeout(f, 1200); }
   function whenLoaded(f) { if (document.readyState === 'complete') later(f); else window.addEventListener('load', function () { later(f); }); }
-  if (fine) whenLoaded(function () { [].forEach.call(document.querySelectorAll('[data-hsrc]'), function (i) { i.src = i.getAttribute('data-hsrc'); i.removeAttribute('data-hsrc'); }); });
+  /* second (hover) pictures: desktop only, and only for cards close to the screen, so they never compete with what you are looking at */
+  function hsrc(c) { [].forEach.call(c.querySelectorAll('[data-hsrc]'), function (i) { i.src = i.getAttribute('data-hsrc'); i.removeAttribute('data-hsrc'); }); }
+  var nearIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { hsrc(e.target); nearIO.unobserve(e.target); } }); }, { rootMargin: '500px 0px' }) : null;
+  if (fine) whenLoaded(function () { [].forEach.call(document.querySelectorAll('.bk-card'), function (c) { if (c.querySelector('[data-hsrc]')) { if (nearIO) nearIO.observe(c); else hsrc(c); } }); });
+  if (fine) document.addEventListener('pointerover', function (e) { var c = e.target.closest && e.target.closest('.bk-card'); if (c) hsrc(c); }, { passive: true });
+  /* animated stickers on the homepage: tiny looping videos, loaded and played only while on screen */
+  if ('IntersectionObserver' in window) {
+    var loopIO = new IntersectionObserver(function (es) { es.forEach(function (e) { [].forEach.call(e.target.querySelectorAll('video[data-loop]'), function (v) {
+      if (v.getAttribute('data-loop') === 'hover' && !fine) return;
+      if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.getAttribute('data-vsrc'); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause();
+    }); }); }, { rootMargin: '200px 0px' });
+    [].forEach.call(document.querySelectorAll('.bk-card'), function (c) { if (c.querySelector('video[data-loop]')) loopIO.observe(c); });
+  }
   /* cards with a hover video: load it after the page, play from the start while the pointer is over the card */
   if (fine) [].forEach.call(document.querySelectorAll('.bk-card video[data-vsrc]'), function (v) {
     var c = v.closest('.bk-card');
     function load() { if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.getAttribute('data-vsrc'); } }
-    whenLoaded(load);
+    whenLoaded(function () { if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '500px 0px' }); io.observe(c); } else load(); });
     c.addEventListener('pointerenter', function () { load(); try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); });
     c.addEventListener('pointerleave', function () { v.pause(); });
   });

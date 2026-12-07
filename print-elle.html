@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><style id="font-css">@font-face{font-family:"Manrope";src:url(manrope.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}@font-face{font-family:"Manrope Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:99.8%;ascent-override:106.8%;descent-override:30%;line-gap-override:0%}@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><style id="mr-font">@font-face{font-family:"Manrope";src:url(manrope.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}@font-face{font-family:"Manrope Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:99.8%;ascent-override:106.8%;descent-override:30%;line-gap-override:0%}@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Шпальта для ELLE · Raiffeisen Bank — Valeriia Hrachova</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -70,7 +70,7 @@
   .bk-title { display: block; font-size: clamp(18px, .48rem + 1.17vw, 30px); font-weight: 400; line-height: 1.2; letter-spacing: -.025em; }
   .bk-text { display: block; margin-top: clamp(2px, .26vw, 6px); font-size: clamp(13px, .72rem + .3vw, 18px); font-weight: 300; line-height: 1.3; opacity: .88; }
   .bk-stk { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 3%; padding: 0 7% 9%; background: #fee600; transition: transform .4s ease-in-out, opacity .3s ease; }
-  .bk-stk img { display: block; width: 27%; height: auto; aspect-ratio: 1; object-fit: contain; }
+  .bk-stk img, .bk-stk video { display: block; width: 27%; height: auto; aspect-ratio: 1; object-fit: contain; }
   .bk-stk-2 { gap: 2%; background: #fee600; }
   .bk-stk-2 img { width: 21%; filter: drop-shadow(0 8px 12px rgba(0,0,0,.12)); }
 
@@ -215,6 +215,7 @@
   .cs-tiles { display: grid; grid-template-columns: repeat(var(--mc, 3), minmax(0, 1fr)); justify-items: center; align-items: center; gap: clamp(12px, 2.2vw, 40px); padding: clamp(28px, 5vw, 96px) clamp(15px, 6vw, 120px); background: var(--bg, #f2f2f0); }
   @media (min-width: 1024px) { .cs-tiles { grid-template-columns: repeat(var(--c, 6), minmax(0, 1fr)); } }
   .cs-tiles img { width: 100%; max-width: 220px; height: auto; aspect-ratio: 1; object-fit: contain; }
+  .cs-tiles video { display: block; width: 100%; max-width: 220px; height: auto; aspect-ratio: 1; object-fit: contain; }
   .cs-wide { display: block; padding: 0; background: none; }
   .cs-wide .cs-vwrap { border-radius: 0; background: #fee600; }
   .cs-names figure { margin: 0; width: 100%; max-width: 220px; }
@@ -358,12 +359,24 @@
   var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
   function later(f) { if ('requestIdleCallback' in window) requestIdleCallback(f, { timeout: 2500 }); else setTimeout(f, 1200); }
   function whenLoaded(f) { if (document.readyState === 'complete') later(f); else window.addEventListener('load', function () { later(f); }); }
-  if (fine) whenLoaded(function () { [].forEach.call(document.querySelectorAll('[data-hsrc]'), function (i) { i.src = i.getAttribute('data-hsrc'); i.removeAttribute('data-hsrc'); }); });
+  /* second (hover) pictures: desktop only, and only for cards close to the screen, so they never compete with what you are looking at */
+  function hsrc(c) { [].forEach.call(c.querySelectorAll('[data-hsrc]'), function (i) { i.src = i.getAttribute('data-hsrc'); i.removeAttribute('data-hsrc'); }); }
+  var nearIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { hsrc(e.target); nearIO.unobserve(e.target); } }); }, { rootMargin: '500px 0px' }) : null;
+  if (fine) whenLoaded(function () { [].forEach.call(document.querySelectorAll('.bk-card'), function (c) { if (c.querySelector('[data-hsrc]')) { if (nearIO) nearIO.observe(c); else hsrc(c); } }); });
+  if (fine) document.addEventListener('pointerover', function (e) { var c = e.target.closest && e.target.closest('.bk-card'); if (c) hsrc(c); }, { passive: true });
+  /* animated stickers on the homepage: tiny looping videos, loaded and played only while on screen */
+  if ('IntersectionObserver' in window) {
+    var loopIO = new IntersectionObserver(function (es) { es.forEach(function (e) { [].forEach.call(e.target.querySelectorAll('video[data-loop]'), function (v) {
+      if (v.getAttribute('data-loop') === 'hover' && !fine) return;
+      if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.getAttribute('data-vsrc'); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause();
+    }); }); }, { rootMargin: '200px 0px' });
+    [].forEach.call(document.querySelectorAll('.bk-card'), function (c) { if (c.querySelector('video[data-loop]')) loopIO.observe(c); });
+  }
   /* cards with a hover video: load it after the page, play from the start while the pointer is over the card */
   if (fine) [].forEach.call(document.querySelectorAll('.bk-card video[data-vsrc]'), function (v) {
     var c = v.closest('.bk-card');
     function load() { if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.getAttribute('data-vsrc'); } }
-    whenLoaded(load);
+    whenLoaded(function () { if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '500px 0px' }); io.observe(c); } else load(); });
     c.addEventListener('pointerenter', function () { load(); try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); });
     c.addEventListener('pointerleave', function () { v.pause(); });
   });
