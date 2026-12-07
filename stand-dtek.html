@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><style id="mr-font">@font-face{font-family:"Manrope";src:url(manrope.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}@font-face{font-family:"Manrope Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:99.8%;ascent-override:106.8%;descent-override:30%;line-gap-override:0%}@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><style id="mr-font">@font-face{font-family:"Manrope";src:url(manrope.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}@font-face{font-family:"Manrope Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:99.8%;ascent-override:106.8%;descent-override:30%;line-gap-override:0%}</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Стенд ДТЕК ВДЕ — Valeriia Hrachova</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -354,8 +354,8 @@
   'use strict';
 
   var FILES = {
-    flag: 'stand-flag.webp', extC: 'stand-ext-c.webp', extA: 'stand-ext-a.webp', invest: 'stand-invest.webp',
-    tyl: 'stand-tyl.webp', banner: 'stand-banner.webp', s1: 'stand-s1.webp', s2: 'stand-s2.webp', s3: 'stand-s3.webp',
+    flag: 'stand-flag-1200.webp', extC: 'stand-ext-c-1200.webp', extA: 'stand-ext-a-1200.webp', invest: 'stand-invest-1200.webp',
+    tyl: 'stand-tyl-1200.webp', banner: 'stand-banner.webp', s1: 'stand-s1.webp', s2: 'stand-s2.webp', s3: 'stand-s3.webp',
     cfront: 'stand-cfront.webp', logo: 'stand-logo.webp'
   };
 
@@ -793,10 +793,10 @@
     }
     function wantDist() { return fitDist(W / Hh, cam.el, cam.az); }
     function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       var w = Math.max(2, Math.round(canvas.clientWidth * dpr)), h = Math.max(2, Math.round(canvas.clientHeight * dpr));
-      if (w !== canvas.width || h !== canvas.height) { canvas.width = w; canvas.height = h; }
-      W = w; Hh = h; dirty = true;
+      if (w !== canvas.width || h !== canvas.height) { canvas.width = w; canvas.height = h; dirty = true; }
+      W = w; Hh = h;
     }
     function draw() {
       resize();
