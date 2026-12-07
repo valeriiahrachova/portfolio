@@ -7,7 +7,8 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500&family=Manrope:wght@300;400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap">
 <style id="bk-css-r">
   :root { --bk-side: 15px; --bk-gap: 15px; --bk-gray: #808080; }
   @media (min-width: 768px) { :root { --bk-side: 40px; --bk-gap: 20px; } }
@@ -254,15 +255,15 @@
     </div>
   </section>
   <section class="cs-modules" aria-label="Роботи · Works">
-    <div class="cs-mod"><img src="rb-values-all.webp" width="2400" height="836" alt="Чотири постери цінностей Raiffeisen Bank · Four Raiffeisen Bank values posters" loading="lazy" decoding="async"></div>
+    <div class="cs-mod"><img src="rb-values-all.webp" srcset="rb-values-all-1200.webp 1200w, rb-values-all.webp 2400w" sizes="100vw" width="2400" height="836" alt="Чотири постери цінностей Raiffeisen Bank · Four Raiffeisen Bank values posters" loading="eager" fetchpriority="high" decoding="async"></div>
     <div class="cs-mod cs-grid" style="--c:4;--mc:2"><img src="rb-values-1.webp" width="1061" height="1500" alt="Постер цінності Raiffeisen Bank «З клієнтом у серці» · Raiffeisen Bank value poster “Customer at heart”" loading="lazy" decoding="async"><img src="rb-values-2.webp" width="1061" height="1500" alt="Постер цінності Raiffeisen Bank «Сміливість діяти» · Raiffeisen Bank value poster “Courage to act”" loading="lazy" decoding="async"><img src="rb-values-3.webp" width="1061" height="1500" alt="Постер цінності Raiffeisen Bank «Фокус на ціль» · Raiffeisen Bank value poster “Focus on the goal”" loading="lazy" decoding="async"><img src="rb-values-4.webp" width="1061" height="1500" alt="Постер цінності Raiffeisen Bank «Довіра» · Raiffeisen Bank value poster “Trust”" loading="lazy" decoding="async"></div>
     <div class="cs-mod cs-center"><div style="max-width:720px"><img src="rb-values-photo.webp" width="940" height="960" alt="Брендовані куби з цінностями Raiffeisen Bank на події · Branded cubes with Raiffeisen Bank values at an event" loading="lazy" decoding="async"></div></div>
   </section>
   <nav class="cs-actions" aria-label="Інші роботи · More work">
-    <a class="cs-nav cs-prev" href="roshen.html"><svg class="cs-arr" viewBox="0 0 164 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M163 11H2M12 1 2 11l10 10"/></svg><span class="cs-label">ROSHEN</span>
-      <span class="cs-media"><img src="roshen-coffee-1.webp" width="1760" height="990" alt="" loading="lazy" decoding="async"></span></a>
-    <a class="cs-nav cs-next" href="exhibitionstand.html"><svg class="cs-arr" viewBox="0 0 164 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 11h161M152 1l10 10-10 10"/></svg><span class="cs-label"><span class="en">Exhibition stands</span><span class="uk">Виставкові стенди</span></span>
-      <span class="cs-media"><img src="stand-rb.webp" width="2000" height="1062" alt="" loading="lazy" decoding="async"></span></a>
+    <a class="cs-nav cs-prev" href="roshen.html" data-pre="roshen-coffee-1-1200.webp|roshen-choco-1200.webp" data-pre-d="roshen-coffee-1.webp|roshen-choco.webp"><svg class="cs-arr" viewBox="0 0 164 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M163 11H2M12 1 2 11l10 10"/></svg><span class="cs-label">ROSHEN</span>
+      <span class="cs-media"><img src="roshen-coffee-1.webp" srcset="roshen-coffee-1-1200.webp 1200w, roshen-coffee-1.webp 1760w" sizes="50vw" width="1760" height="990" alt="" loading="lazy" decoding="async"></span></a>
+    <a class="cs-nav cs-next" href="exhibitionstand.html" data-pre="stand-poster.webp|stand-photo.webp" data-pre-d="stand-poster.webp|stand-photo.webp"><svg class="cs-arr" viewBox="0 0 164 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 11h161M152 1l10 10-10 10"/></svg><span class="cs-label"><span class="en">Exhibition stands</span><span class="uk">Виставкові стенди</span></span>
+      <span class="cs-media"><img src="stand-rb.webp" srcset="stand-rb-1200.webp 1200w, stand-rb.webp 2000w" sizes="50vw" width="2000" height="1062" alt="" loading="lazy" decoding="async"></span></a>
   </nav>
   <section class="bk-cta">
     <h2 data-fade><span class="en">Tell me about your idea, and I&rsquo;ll help bring it to life in a design that resonates.</span><span class="uk">Розкажіть про свій задум &mdash; і я допоможу втілити його в дизайні, що знаходить відгук.</span></h2>
@@ -346,6 +347,25 @@
 
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove('bk-preload'); }); });
 
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function later(f) { if ('requestIdleCallback' in window) requestIdleCallback(f, { timeout: 2500 }); else setTimeout(f, 1200); }
+  function whenLoaded(f) { if (document.readyState === 'complete') later(f); else window.addEventListener('load', function () { later(f); }); }
+  if (fine) whenLoaded(function () { [].forEach.call(document.querySelectorAll('[data-hsrc]'), function (i) { i.src = i.getAttribute('data-hsrc'); i.removeAttribute('data-hsrc'); }); });
+  var warmed = {}, small = window.matchMedia && matchMedia('(max-width: 767px)').matches;
+  function warm(a, withImgs) {
+    var h = a.href; if (!h || warmed[h + withImgs]) return; warmed[h + withImgs] = 1;
+    try { fetch(h, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+    if (!withImgs) return;
+    (a.getAttribute(small ? 'data-pre' : 'data-pre-d') || '').split('|').forEach(function (u) { if (u) { var im = new Image(); im.decoding = 'async'; im.src = u; } });
+  }
+  ['pointerenter', 'touchstart', 'focusin', 'pointerdown'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { var a = e.target.closest && e.target.closest('a[data-pre]'); if (a) warm(a, true); }, { passive: true, capture: true });
+  });
+  var con = navigator.connection || {};
+  if (!con.saveData && !/2g/.test(con.effectiveType || '')) whenLoaded(function () {
+    [].forEach.call(document.querySelectorAll('a[data-pre]'), function (a) { warm(a, false); });
+  });
+
   var em = document.querySelector('[data-copy-email]'), st = document.getElementById('bk-copy-status'), t;
   if (em) em.addEventListener('click', function (e) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !(navigator.clipboard && navigator.clipboard.writeText)) return;
@@ -372,7 +392,7 @@
   if (!('IntersectionObserver' in window)) return;
   /* looping videos play while on screen */
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .35 });
-  [].forEach.call(document.querySelectorAll('.cs-vids:not([data-seq]) video[data-auto]'), function (v) { io.observe(v); });
+  [].forEach.call(document.querySelectorAll('video[data-auto]'), function (v) { if (!v.closest('[data-seq]')) io.observe(v); });
   /* a [data-seq] group plays its videos one after another while it is on screen */
   [].forEach.call(document.querySelectorAll('.cs-vids[data-seq]'), function (g) {
     var vs = [].slice.call(g.querySelectorAll('video')), cur = 0, on = false;
@@ -382,5 +402,6 @@
   });
 })();
 </script>
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a.bk-card, a.cs-nav"},"eagerness":"moderate"}]}</script>
 </body>
 </html>
