@@ -228,6 +228,10 @@
   @media (min-width: 768px) { .tr-pad { width: clamp(280px, 26vw, 360px); } }
   .cs-tear-wide .tr-pad { width: clamp(280px, 88vw, 560px); margin-top: 14px; }
   @media (min-width: 768px) { .cs-tear-wide .tr-pad { width: clamp(440px, 46vw, 660px); } }
+  .cs-tear-split { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: center; gap: clamp(40px, 5vw, 80px); padding-left: clamp(15px, 4vw, 80px); padding-right: clamp(15px, 4vw, 80px); }
+  @media (min-width: 1024px) { .cs-tear-split { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } .cs-tear-split .tr-pad { width: min(100%, 600px); } }
+  .tr-side { margin: 0; width: 100%; max-width: 460px; }
+  .tr-side img { display: block; width: 100%; height: auto; box-shadow: 0 22px 34px -6px rgba(0,0,0,.18); }
   .cs-tear-wide .tr-bind { left: 5%; right: 5%; top: -15px; height: 26px; border-radius: 0; background: repeating-linear-gradient(90deg, #2b2b2b 0 5px, transparent 5px 16px); box-shadow: none; }
   .tr-bind { position: absolute; left: -5%; right: -5%; top: -12px; height: 18px; border-radius: 5px; background: #262626; z-index: 3; box-shadow: 0 2px 5px rgba(0,0,0,.28); }
   .tr-sheet { position: relative; aspect-ratio: var(--ar, 600 / 1050); background: #fee600;
