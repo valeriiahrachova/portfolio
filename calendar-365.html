@@ -229,9 +229,9 @@
   .tr-bind { position: absolute; left: -5%; right: -5%; top: -12px; height: 18px; border-radius: 5px; background: #262626; z-index: 3; box-shadow: 0 2px 5px rgba(0,0,0,.28); }
   .tr-sheet { position: relative; aspect-ratio: 600 / 1050; background: #fee600;
     box-shadow: 0 2px 0 -1px #f3e33a, 0 4px 0 -1px #dccb00, 0 6px 0 -2px #f3e33a, 0 8px 0 -2px #d6c400, 0 10px 0 -3px #efe04a, 0 22px 34px -6px rgba(0,0,0,.22); }
-  .tr-sheet img { display: block; width: 100%; height: 100%; }
+  .tr-sheet img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .tr-pad:focus-visible .tr-sheet { outline: 2px solid #000; outline-offset: 6px; }
-  .tr-fly { position: absolute; inset: 0; z-index: 4; transform-origin: 50% 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform, opacity; pointer-events: none; }
+  .tr-fly { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 4; transform-origin: 50% 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform, opacity; pointer-events: none; }
   .tr-fly.is-out { animation: trOut .55s cubic-bezier(.45, 0, .25, 1) forwards; }
   .tr-fly.is-in { animation: trIn .45s cubic-bezier(.2, .6, .3, 1) forwards; }
   @keyframes trOut { 0% { transform: perspective(1400px) rotateX(0); filter: brightness(1); opacity: 1; } 65% { opacity: 1; } 100% { transform: perspective(1400px) rotateX(86deg) translateY(-2%); filter: brightness(.8); opacity: 0; } }
@@ -289,7 +289,7 @@
   <section class="cs-modules" aria-label="Роботи · Works">
     <div class="cs-mod cs-tear" data-tear>
       <div class="tr">
-        <div class="tr-pad" role="button" tabindex="0" aria-label="Перегорнути сторінку · Flip the page"><span class="tr-bind" aria-hidden="true"></span><div class="tr-sheet"><img class="tr-img" src="cal365/001.webp" width="600" height="1050" alt="Обкладинка відривного календаря Raiffeisen Bank 2027 · Raiffeisen Bank 2027 tear-off calendar cover" loading="eager" fetchpriority="high" decoding="async"></div></div>
+        <div class="tr-pad" role="button" tabindex="0" aria-label="Перегорнути сторінку · Flip the page"><span class="tr-bind" aria-hidden="true"></span><div class="tr-sheet"><img class="tr-img" src="cal365/s01.webp" style="object-position:0% 0" width="600" height="1050" alt="Обкладинка відривного календаря Raiffeisen Bank 2027 · Raiffeisen Bank 2027 tear-off calendar cover" loading="eager" fetchpriority="high" decoding="async"></div></div>
         <div class="tr-ui"><button type="button" class="tr-prev" aria-label="Попередня сторінка · Previous page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="tr-label" aria-live="polite"><span class="en">Cover &middot; 365 days that matter</span><span class="uk">Обкладинка &middot; 365 днів, що мають значення</span></span><button type="button" class="tr-next" aria-label="Наступна сторінка · Next page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="tr-months"><button type="button" data-p="1" aria-pressed="true"><span class="en">Cover</span><span class="uk">Обкладинка</span></button><button type="button" data-p="2" aria-pressed="false"><span class="en">Jan</span><span class="uk">Січ</span></button><button type="button" data-p="33" aria-pressed="false"><span class="en">Feb</span><span class="uk">Лют</span></button><button type="button" data-p="61" aria-pressed="false"><span class="en">Mar</span><span class="uk">Бер</span></button><button type="button" data-p="92" aria-pressed="false"><span class="en">Apr</span><span class="uk">Кві</span></button><button type="button" data-p="122" aria-pressed="false"><span class="en">May</span><span class="uk">Тра</span></button><button type="button" data-p="153" aria-pressed="false"><span class="en">Jun</span><span class="uk">Чер</span></button><button type="button" data-p="183" aria-pressed="false"><span class="en">Jul</span><span class="uk">Лип</span></button><button type="button" data-p="214" aria-pressed="false"><span class="en">Aug</span><span class="uk">Сер</span></button><button type="button" data-p="245" aria-pressed="false"><span class="en">Sep</span><span class="uk">Вер</span></button><button type="button" data-p="275" aria-pressed="false"><span class="en">Oct</span><span class="uk">Жов</span></button><button type="button" data-p="306" aria-pressed="false"><span class="en">Nov</span><span class="uk">Лис</span></button><button type="button" data-p="336" aria-pressed="false"><span class="en">Dec</span><span class="uk">Гру</span></button></div>
         <p class="tr-hint"><span class="en">Click the page to flip it, or pick a month</span><span class="uk">Натисніть на сторінку, щоб перегорнути, або оберіть місяць</span></p>
@@ -334,11 +334,14 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var UK = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
   var EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  function src(n) { return 'cal365/' + ('00' + n).slice(-3) + '.webp'; }
+  /* four days per image file: page n sits in sheet ceil(n/4), slot (n-1)%4 */
+  function src(n) { return 'cal365/s' + ('0' + (Math.floor((n - 1) / 4) + 1)).slice(-2) + '.webp'; }
+  function pos(n) { return (((n - 1) % 4) * 100 / 3) + '% 0'; }
+  function show(el, n) { el.src = src(n); el.style.objectPosition = pos(n); }
   var cache = {};
-  function pre(n) { if (n < 1 || n > N) return null; if (!cache[n]) { var im = new Image(); im.decoding = 'async'; im.src = src(n); cache[n] = im; } return cache[n]; }
+  function pre(n) { if (n < 1 || n > N) return null; var u = src(n); if (!cache[u]) { var im = new Image(); im.decoding = 'async'; im.src = u; cache[u] = im; } return cache[u]; }
   function ready(n) { var im = pre(n); return im && im.decode ? im.decode().catch(function () {}) : Promise.resolve(); }
-  function arm() { if (armed) return; armed = true; pre(i + 1); pre(i + 2); if (i > 1) pre(i - 1); }
+  function arm() { if (armed) return; armed = true; pre(i + 4); }
   function txt(n) {
     if (n === 1) return ['Cover \u00b7 365 days that matter', 'Обкладинка \u00b7 365 днів, що мають значення'];
     var dt = new Date(2027, 0, n - 1), d = dt.getDate(), m = dt.getMonth();
@@ -350,7 +353,7 @@
     img.alt = (i === 1 ? 'Обкладинка' : t[1].split(' \u00b7 ')[0]) + ' — відривний календар Raiffeisen Bank 2027 · Raiffeisen Bank 2027 tear-off calendar';
     var m = i < 2 ? -1 : new Date(2027, 0, i - 1).getMonth();
     mb.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === m + 1)); });
-    if (armed) { pre(i + 1); pre(i + 2); pre(i - 1); }
+    if (armed) { pre(i + 1); pre(i + 4); pre(i - 1); }
   }
   function finish() { if (done) { var f = done; done = null; f(); } }
   function go(n, dir) {
@@ -360,12 +363,12 @@
     var from = i; i = n; sync();
     ready(n).then(function () {
       if (i !== n) return;
-      if (reduce) { img.src = src(n); return; }
+      if (reduce) { show(img, n); return; }
       var f = document.createElement('img'); f.className = 'tr-fly'; f.alt = ''; f.width = 600; f.height = 1050;
-      if (dir > 0) { f.src = src(from); f.classList.add('is-out'); img.src = src(n); }
-      else { f.src = src(n); f.classList.add('is-in'); }
+      if (dir > 0) { show(f, from); f.classList.add('is-out'); show(img, n); }
+      else { show(f, n); f.classList.add('is-in'); }
       sheet.appendChild(f);
-      done = function () { if (dir < 0) img.src = src(n); if (f.parentNode) f.parentNode.removeChild(f); };
+      done = function () { if (dir < 0) show(img, n); if (f.parentNode) f.parentNode.removeChild(f); };
       f.addEventListener('animationend', function () { if (f.parentNode) finish(); });
     });
   }
