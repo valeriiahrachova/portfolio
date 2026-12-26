@@ -391,10 +391,6 @@
   ['pointerenter', 'touchstart', 'focusin', 'pointerdown'].forEach(function (ev) {
     document.addEventListener(ev, function (e) { var a = e.target.closest && e.target.closest('a[data-pre]'); if (a) warm(a, true); }, { passive: true, capture: true });
   });
-  var con = navigator.connection || {};
-  if (!con.saveData && !/2g/.test(con.effectiveType || '')) whenLoaded(function () {
-    [].forEach.call(document.querySelectorAll('a[data-pre]'), function (a) { warm(a, false); });
-  });
 
   var em = document.querySelector('[data-copy-email]'), st = document.getElementById('bk-copy-status'), t;
   if (em) em.addEventListener('click', function (e) {
@@ -432,7 +428,20 @@
   });
 })();
 </script>
-<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a.bk-card, a.cs-nav"},"eagerness":"moderate"}]}</script>
+<script id="img-loader">(function(){
+function retry(i){var n=+(i.getAttribute('data-retry')||0),s=i.currentSrc||i.src;if(n>=3||!s||s.indexOf('data:')===0)return;
+i.setAttribute('data-retry',n+1);setTimeout(function(){i.removeAttribute('srcset');i.src=s.split('?')[0]+'?r='+(n+1);},700*(n+1));}
+document.addEventListener('error',function(e){if(e.target&&e.target.tagName==='IMG')retry(e.target);},true);
+[].forEach.call(document.images,function(i){if(i.getAttribute('src')&&i.complete&&!i.naturalWidth)retry(i);});
+function rest(){var c=navigator.connection||{};if(c.saveData)return;
+var q=[].filter.call(document.querySelectorAll('img[loading="lazy"]'),function(i){return !i.closest('#reviews-modal')&&i.getClientRects().length;});
+function next(){var i=q.shift();if(!i)return;var done=false;function go(){if(done)return;done=true;next();}
+if(i.complete&&i.naturalWidth){go();return;}i.addEventListener('load',go);i.addEventListener('error',go);setTimeout(go,4000);i.loading='eager';}
+next();next();next();}
+var started;function start(){if(!started){started=1;rest();}}
+if(document.readyState==='complete')start();else{window.addEventListener('load',start);setTimeout(start,2500);}
+})();</script>
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a.bk-card, a.cs-nav"},"eagerness":"conservative"}]}</script>
 <script>
 /* "All work": go back in history when we came from the homepage (keeps the scroll position), otherwise open the homepage */
 document.addEventListener('click', function (e) {
