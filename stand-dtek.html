@@ -226,6 +226,24 @@
   @media (min-width: 768px) { .cs-vids { grid-template-columns: repeat(var(--n, 3), minmax(0, 340px)); } }
   .bk-case .bk-cta { margin-top: clamp(70px, 2rem + 7vw, 170px); }
 </style>
+<link rel="preload" as="image" crossorigin href="stand-s1.webp">
+<link rel="preload" as="image" crossorigin href="stand-s2.webp">
+<link rel="preload" as="image" crossorigin href="stand-s3.webp">
+<link rel="preload" as="image" crossorigin href="stand-logo.webp">
+<link rel="preload" as="image" crossorigin href="stand-flag-m.webp" media="(max-width: 767px)">
+<link rel="preload" as="image" crossorigin href="stand-flag-1200.webp" media="(min-width: 768px)">
+<link rel="preload" as="image" crossorigin href="stand-ext-c-m.webp" media="(max-width: 767px)">
+<link rel="preload" as="image" crossorigin href="stand-ext-c-1200.webp" media="(min-width: 768px)">
+<link rel="preload" as="image" crossorigin href="stand-ext-a-m.webp" media="(max-width: 767px)">
+<link rel="preload" as="image" crossorigin href="stand-ext-a-1200.webp" media="(min-width: 768px)">
+<link rel="preload" as="image" crossorigin href="stand-invest-m.webp" media="(max-width: 767px)">
+<link rel="preload" as="image" crossorigin href="stand-invest-1200.webp" media="(min-width: 768px)">
+<link rel="preload" as="image" crossorigin href="stand-tyl-m.webp" media="(max-width: 767px)">
+<link rel="preload" as="image" crossorigin href="stand-tyl-1200.webp" media="(min-width: 768px)">
+<link rel="preload" as="image" crossorigin href="stand-rollup-m.webp" media="(max-width: 767px)">
+<link rel="preload" as="image" crossorigin href="stand-rollup.webp" media="(min-width: 768px)">
+<link rel="preload" as="image" crossorigin href="stand-cfront-m.webp" media="(max-width: 767px)">
+<link rel="preload" as="image" crossorigin href="stand-cfront.webp" media="(min-width: 768px)">
 <style id="s3d-css">
 .stand3d { position: relative; height: clamp(300px, calc(94vh - 350px), 620px); border-radius: 22px; overflow: hidden; background: linear-gradient(#f5f4ef, #e7e6df); box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
 .stand3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; cursor: grab; outline: none; -webkit-tap-highlight-color: transparent; }
@@ -296,7 +314,7 @@
   </section>
   <section class="cs-modules" aria-label="Роботи · Works">
     <div class="cs-mod cs-3d"><div class="stand3d" id="stand3d">
-            <img class="s3d-poster" data-s3d-poster src="stand-poster.webp" width="1600" height="879" alt="" decoding="async">
+            <img class="s3d-poster" data-s3d-poster style="background:url(data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABQBQCdASogABIAPt1eo0yopSMiMBgMARAbiWUAA+bbKrvxJiEDfV2tHxZnmFiZraMybHAA/vP6MN9tJ1t81b8xm32XsB5j5wLONdPWIP7AL1EbFWE598hq0GdPFgfKiNrJjmmbBSlt+mtdNN9NzfRq4lf5tFhP632kh1lPITum9VkU7gEgIyAZ05z0dGummXUBG30Z10I/M1ZOKYfGGzWwRb5aMWDunECShA9JFBYCBXfVX4AAAA==) center/contain no-repeat" fetchpriority="high" srcset="stand-poster-m.webp 900w, stand-poster.webp 1600w" sizes="(min-width: 768px) 100vw, 70vw" src="stand-poster.webp" width="1600" height="879" alt="" decoding="async">
             <canvas tabindex="0" role="img" aria-label="3D-модель виставкового стенда · 3D model of the exhibition stand"></canvas>
             <div class="s3d-hint" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
@@ -734,13 +752,14 @@
     tex.glowW = tex.glowH = mkTex(glowCanvas());
     tex.shadeIn = mkTex(interiorShadow());
     tex.shadeOut = mkTex(groundShadow());
+    var SMALL = {'stand-flag-1200.webp': 'stand-flag-m.webp', 'stand-ext-c-1200.webp': 'stand-ext-c-m.webp', 'stand-ext-a-1200.webp': 'stand-ext-a-m.webp', 'stand-invest-1200.webp': 'stand-invest-m.webp', 'stand-tyl-1200.webp': 'stand-tyl-m.webp', 'stand-rollup.webp': 'stand-rollup-m.webp', 'stand-cfront.webp': 'stand-cfront-m.webp'};
     var pending = Object.keys(FILES).length, base = root.getAttribute('data-s3d-base') || '';
     Object.keys(FILES).forEach(function (k) {
       tex[k] = tex.white;
       var im = new Image(); im.decoding = 'async'; im.crossOrigin = 'anonymous';
       im.onload = function () { tex[k] = mkTex(im); pending--; self.kick(); };
-      im.onerror = function () { pending--; };
-      im.src = base + FILES[k];
+      im.onerror = function () { pending--; self.kick(); };
+      im.src = base + ((window.innerWidth < 768 && SMALL[FILES[k]]) || FILES[k]);
     });
 
     /* geometry -> GPU */
@@ -822,7 +841,7 @@
       run(vaos.filter(function (m) { return m.group === 'glow'; }), true);
       run(vaos.filter(function (m) { return m.group === 'lamp'; }), true);
       gl.depthMask(true);
-      if (!firstDrawn) { firstDrawn = true; root.classList.add('s3d-drawn'); }
+      if (!firstDrawn && pending <= 0) { firstDrawn = true; root.classList.add('s3d-drawn'); }
     }
     function frame(now) {
       raf = 0;
@@ -1073,7 +1092,7 @@ var q=[].filter.call(document.querySelectorAll('img[loading="lazy"]'),function(i
 function next(){var i=q.shift();if(!i)return;var done=false;function go(){if(done)return;done=true;next();}
 if(i.complete&&i.naturalWidth){go();return;}i.addEventListener('load',go);i.addEventListener('error',go);setTimeout(go,4000);i.loading='eager';}
 next();next();next();}
-var started;function start(){if(!started){started=1;rest();}}
+var started;function start(){if(started)return;var m=document.querySelector('.stand3d');if(m&&!m.classList.contains('s3d-drawn')&&!m.classList.contains('s3d-nogl')&&(start.n=(start.n||0)+1)<30){setTimeout(start,300);return;}started=1;rest();}
 if(document.readyState==='complete')start();else{window.addEventListener('load',start);setTimeout(start,2500);}
 })();</script>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a.bk-card, a.cs-nav"},"eagerness":"conservative"}]}</script>
